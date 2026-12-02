@@ -1,0 +1,9 @@
+@use '../abstracts' as *;
+
+// Рядок шапки: логотип ліворуч, дії праворуч; висота за токеном --header-height
+.l-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--header-height);
+}

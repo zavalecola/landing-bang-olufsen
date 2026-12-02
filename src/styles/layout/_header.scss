@@ -1,0 +1,9 @@
+@use 'sass:map';
+@use '../abstracts' as *;
+
+// Область шапки: накладається на hero (у макеті фото під шапкою)
+.l-header {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: map.get($z-index, header);
+}

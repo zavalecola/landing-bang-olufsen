@@ -1,0 +1,6 @@
+@use '../abstracts' as *;
+
+// Центрована колонка для контенту без сітки (шапка, текстові блоки)
+.l-container {
+  @include page-width;
+}

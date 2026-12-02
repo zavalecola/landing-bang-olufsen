@@ -1,0 +1,47 @@
+@use 'sass:map';
+@use '../abstracts' as *;
+
+// Підсвітка колонок для звірки з макетом
+@mixin grid-debug {
+  position: relative;
+
+  &::before {
+    --grid-debug-color: rgb(255 0 0 / 12%);
+    --grid-column-width: calc(
+      (100% - (var(--grid-columns) - 1) * var(--grid-gutter)) / var(--grid-columns)
+    );
+
+    content: '';
+    position: absolute;
+    inset: 0 var(--container-padding);
+    z-index: map.get($z-index, debug);
+    pointer-events: none;
+    background: repeating-linear-gradient(
+      to right,
+      var(--grid-debug-color) 0,
+      var(--grid-debug-color) var(--grid-column-width),
+      transparent var(--grid-column-width),
+      transparent calc(var(--grid-column-width) + var(--grid-gutter))
+    );
+  }
+}
+
+// Модульна сітка: 2 / 6 / 12 колонок. Поля й max-width — в page-width,
+// кількість колонок, gutter і поля — з токенів (змінюються на 744 і 1260).
+.l-grid {
+  @include page-width;
+
+  display: grid;
+  grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+  column-gap: var(--grid-gutter);
+
+  // Режим налагодження: <div class="l-grid l-grid--debug">
+  &--debug {
+    @include grid-debug;
+  }
+}
+
+// Те саме для всіх сіток одразу: <body class="has-grid-debug">
+.has-grid-debug .l-grid {
+  @include grid-debug;
+}
