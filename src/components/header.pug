@@ -1,0 +1,24 @@
+header.l-header.header
+  .l-container.l-bar
+    +logo('Bang & Olufsen, home page').header__logo
+    .header__actions
+      a.icon-button.icon-button--phone(
+        href=`tel:${site.phoneHref}`,
+        aria-label=`Call ${site.phone}`
+      )
+        span.icon-button__label(aria-hidden='true')= site.phoneHeader
+        svg.icon-button__icon(viewBox='0 0 32 32', aria-hidden='true', focusable='false')
+          use(href='#icon-phone')
+      a.icon-button.icon-button--burger(href='#menu', aria-label='Open menu')
+        svg.icon-button__icon.icon-button__icon--default(
+          viewBox='0 0 32 32',
+          aria-hidden='true',
+          focusable='false'
+        )
+          use(href='#icon-burger')
+        svg.icon-button__icon.icon-button__icon--hover(
+          viewBox='0 0 32 32',
+          aria-hidden='true',
+          focusable='false'
+        )
+          use(href='#icon-burger-hover')

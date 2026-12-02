@@ -1,0 +1,11 @@
+section.hero.l-bleed
+  +picture('hero-main', '', {
+    widths: [640, 1280, 2520],
+    sizes: '100vw',
+    width: 2520,
+    height: 1440,
+    eager: true,
+    cls: 'hero__image',
+  })
+  .l-grid.hero__grid
+    h1.hero__title= site.tagline

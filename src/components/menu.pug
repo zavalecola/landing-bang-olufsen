@@ -1,0 +1,15 @@
+nav#menu.menu(aria-label='Main menu')
+  .l-container.l-bar
+    +logo('Bang & Olufsen, home page')
+    a.icon-button(href='#close', aria-label='Close menu')
+      svg.icon-button__icon(viewBox='0 0 32 32', aria-hidden='true', focusable='false')
+        use(href='#icon-close')
+  .l-grid.menu__grid
+    .menu__body
+      ul.menu__list
+        li: a.menu__link(href='#recommended') Recommended
+        li: a.menu__link(href='#categories') Categories
+        li: a.menu__link(href='#about') About Us
+        li: a.menu__link(href='#contact') Contact Us
+      a.menu__phone(href=`tel:${site.phoneHref}`)= site.phone
+      a.menu__cta(href=`tel:${site.phoneHref}`) call to order
