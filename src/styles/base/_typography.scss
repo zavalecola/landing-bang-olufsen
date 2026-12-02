@@ -1,0 +1,22 @@
+@use '../abstracts' as *;
+
+html {
+  scroll-padding-top: var(--header-height);
+  text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-manrope);
+  font-weight: 400;
+  font-size: rem(16);
+  line-height: 1.4;
+  letter-spacing: 0.15px;
+  color: var(--color-ink);
+  background-color: var(--color-white);
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: wrap;
+}
