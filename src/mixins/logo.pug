@@ -1,0 +1,5 @@
+//- +logo('aria-label').header__logo — логотип-посилання на початок сторінки (спрайт, currentColor)
+mixin logo(label)
+  a.logo(href='#top', aria-label=label)&attributes(attributes)
+    svg.logo__image(viewBox='0 0 228 24', aria-hidden='true', focusable='false')
+      use(href='#logo')

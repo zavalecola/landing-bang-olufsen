@@ -1,0 +1,21 @@
+extends ../layouts/main
+
+block title
+  title #{ site.name } | #{ site.tagline }
+
+block append meta
+  meta(name='description', content=site.description)
+
+block prepend styles
+  link(rel='preload', as='style', href=site.fontsUrl)
+
+block content
+  include ../components/header
+  include ../components/menu
+
+  main
+    include ../components/hero
+    include ../components/recommended
+    include ../components/categories
+    include ../components/feature
+    include ../components/contact-us

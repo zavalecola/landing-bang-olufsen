@@ -1,0 +1,30 @@
+//- +picture(name, alt, opts)(class="…")
+//-   AVIF + WebP + JPEG-fallback, кілька ширин; файли з npm run images у src/assets/images
+mixin picture(name, alt, opts)
+  - const o = Object.assign({ widths: [640, 1280], sizes: '100vw', width: 1280, height: 720, eager: false, cls: 'picture__img' }, opts || {});
+  - const dir = '/src/assets/images';
+  - const srcset = (ext) => o.widths.map((w) => `${dir}/${name}-${w}.${ext} ${w}w`).join(', ');
+  - const fallback = `${dir}/${name}-${o.widths[o.widths.length - 1]}.jpg`;
+  picture
+    source(type='image/avif', srcset=srcset('avif'), sizes=o.sizes)
+    source(type='image/webp', srcset=srcset('webp'), sizes=o.sizes)
+    unless o.eager
+      img(
+        class=o.cls,
+        src=fallback,
+        alt=alt,
+        width=o.width,
+        height=o.height,
+        loading='lazy',
+        decoding='async'
+      )&attributes(attributes)
+    else
+      img(
+        class=o.cls,
+        src=fallback,
+        alt=alt,
+        width=o.width,
+        height=o.height,
+        decoding='async',
+        fetchpriority='high'
+      )&attributes(attributes)
