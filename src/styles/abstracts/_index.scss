@@ -1,0 +1,6 @@
+// Нічого не генерує в CSS: лише змінні, функції, міксини
+@forward 'functions';
+@forward 'breakpoints';
+@forward 'tokens';
+@forward 'mixins';
+@forward 'grid';
