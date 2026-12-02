@@ -1,0 +1,15 @@
+section#categories.categories(aria-labelledby='categories-title')
+  .l-grid.categories__grid
+    h2#categories-title.section-title.categories__title Sound. Vision. It's your pick.
+    each category in categories
+      each image in category.images
+        .category.categories__item
+          +picture(image.name, category.title, {
+            widths: [498, 996, 1200],
+            sizes: '(min-width: 1260px) 498px, (min-width: 744px) 288px, 130px',
+            width: 1200,
+            height: 780,
+            cls: 'category__image',
+          })(style=fitStyle(image.fit))
+      h3.categories__caption= category.title
+    a.button.categories__more(href='#categories') View all

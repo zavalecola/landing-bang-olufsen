@@ -1,0 +1,46 @@
+section#contact.contact-us(aria-labelledby='contact-title')
+  .l-grid.contact-us__grid
+    h2#contact-title.section-title.contact-us__title Contact us
+    form.contact-us__form(action='#', method='post')
+      .field
+        label.field__label.is-visually-hidden(for='contact-name') Name
+        input#contact-name.field__control(
+          type='text',
+          name='name',
+          placeholder='Name',
+          autocomplete='name',
+          required
+        )
+      .field
+        label.field__label.is-visually-hidden(for='contact-email') Email
+        input#contact-email.field__control(
+          type='email',
+          name='email',
+          placeholder='Email',
+          autocomplete='email',
+          required
+        )
+      .field
+        label.field__label.is-visually-hidden(for='contact-message') Message
+        textarea#contact-message.field__control.field__control--textarea(
+          name='message',
+          placeholder='Message',
+          autocomplete='off',
+          rows='4',
+          required
+        )
+      button.button.contact-us__submit(type='submit') Send
+    address.contacts.contact-us__info
+      .contacts__item
+        span.contacts__label Phone
+        a.contacts__value(href=`tel:${site.phoneHref}`)= site.phone
+      .contacts__item
+        span.contacts__label Email
+        a.contacts__value(href=`mailto:${site.email}`)= site.email
+      .contacts__item
+        span.contacts__label Address
+        span.contacts__value
+          each line, i in site.addressLines
+            if i
+              br
+            = line
