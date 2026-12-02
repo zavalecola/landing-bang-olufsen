@@ -1,0 +1,8 @@
+// Шапка: логотип + кнопки-іконки (телефон 32px від бургера)
+.header {
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+  }
+}

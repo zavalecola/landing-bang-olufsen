@@ -1,0 +1,54 @@
+@use '../abstracts' as *;
+
+// Поле вводу (макет Buttons & inputs). Стани рамки — через inset box-shadow,
+// щоб розмір поля не змінювався: hover 1px #dbdbdb, focus 2px #f98921.
+// Заповнене поле (:not(:placeholder-shown)) відрізняється лише кольором тексту:
+// у default-стані його перекриває колір placeholder.
+.field {
+  display: block;
+
+  &__label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--color-label);
+    font-size: rem(14);
+  }
+
+  &__control {
+    display: block;
+    width: 100%;
+    min-height: 48px;
+    padding: 14px 16px;
+    border: 0;
+    border-radius: var(--radius-control);
+    background-color: var(--color-surface);
+    color: var(--color-ink);
+    font-size: rem(14);
+    line-height: 1.4;
+    letter-spacing: 0.15px;
+
+    &::placeholder {
+      color: var(--color-placeholder);
+      opacity: 1;
+    }
+
+    &:hover {
+      box-shadow: inset 0 0 0 1px var(--color-border);
+    }
+
+    // Помилка валідації показується лише після взаємодії користувача
+    &:user-invalid {
+      box-shadow: inset 0 0 0 2px var(--color-error);
+    }
+
+    &:focus-visible {
+      outline: none;
+      box-shadow: inset 0 0 0 2px var(--color-accent);
+    }
+
+    &--textarea {
+      min-height: 148px;
+      resize: vertical;
+    }
+  }
+}

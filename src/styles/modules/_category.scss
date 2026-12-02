@@ -1,0 +1,26 @@
+@use '../abstracts' as *;
+
+.category {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  background-color: var(--color-surface);
+
+  @include mq(md) {
+    aspect-ratio: 288 / 184;
+  }
+
+  @include mq(lg) {
+    aspect-ratio: 498 / 324;
+  }
+
+  &__image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transform: translate(var(--shift-x, 0), var(--shift-y, 0)) scale(var(--zoom, 1));
+  }
+}

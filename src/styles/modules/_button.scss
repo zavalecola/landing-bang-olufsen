@@ -1,0 +1,26 @@
+@use '../abstracts' as *;
+
+// Кнопка (макет Buttons & inputs): default #f98921 / hover #1b2129 / pressed #010810
+.button {
+  @include flex-center($inline: true);
+
+  min-height: 56px;
+  padding-inline: 48px;
+  border-radius: var(--radius-control);
+  background-color: var(--color-accent);
+  color: var(--color-white);
+  font-weight: 700;
+  font-size: rem(16);
+  line-height: rem(27);
+  text-align: center;
+  user-select: none;
+  cursor: pointer;
+
+  &:hover {
+    background-color: var(--color-ink);
+  }
+
+  &:active {
+    background-color: var(--color-ink-pressed);
+  }
+}

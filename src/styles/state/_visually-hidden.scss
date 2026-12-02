@@ -1,0 +1,6 @@
+@use '../abstracts' as *;
+
+// Приховано візуально, але доступно для скрінрідерів
+.is-visually-hidden {
+  @include visually-hidden;
+}

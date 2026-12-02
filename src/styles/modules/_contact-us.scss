@@ -1,0 +1,40 @@
+@use '../abstracts' as *;
+
+.contact-us {
+  padding-block: var(--section-gap-tight);
+
+  &__grid {
+    row-gap: 48px;
+
+    @include mq(md) {
+      row-gap: 56px;
+    }
+  }
+
+  &__title {
+    @include row-title(2, 5, 6);
+  }
+
+  &__form {
+    @include columns(span 2, span 6, span 6);
+
+    display: grid;
+    row-gap: 16px;
+  }
+
+  &__submit {
+    margin-top: 16px;
+  }
+
+  &__info {
+    @include columns(span 2, span 4, 8 / span 5);
+
+    @include mq(md) {
+      margin-top: 24px;
+    }
+
+    @include mq(lg) {
+      margin-top: 0;
+    }
+  }
+}

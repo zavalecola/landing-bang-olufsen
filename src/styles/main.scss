@@ -1,0 +1,7 @@
+// Єдина точка входу. Порядок = порядок у каскаді (SMACSS):
+// base -> layout -> modules -> state -> theme
+@use 'base';
+@use 'layout';
+@use 'modules';
+@use 'state';
+@use 'theme';

@@ -1,0 +1,47 @@
+@use '../abstracts' as *;
+
+// Кнопка-іконка шапки (Header Hovers):
+// --phone: при hover ліворуч від іконки з'являється номер;
+// --burger: при hover іконка змінюється на burger-hover
+.icon-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-ink);
+
+  &__icon {
+    display: block;
+    width: var(--icon-size);
+    height: var(--icon-size);
+
+    &--hover {
+      display: none;
+    }
+  }
+
+  &__label {
+    display: none;
+    font-family: var(--font-inter);
+    font-weight: 700;
+    font-size: rem(12);
+    line-height: rem(16);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  &--phone:hover &__label,
+  &--phone:focus-visible &__label {
+    display: block;
+  }
+
+  &--burger:hover &__icon--default,
+  &--burger:focus-visible &__icon--default {
+    display: none;
+  }
+
+  &--burger:hover &__icon--hover,
+  &--burger:focus-visible &__icon--hover {
+    display: block;
+  }
+}

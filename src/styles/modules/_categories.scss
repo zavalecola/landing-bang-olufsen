@@ -1,0 +1,40 @@
+@use '../abstracts' as *;
+
+.categories {
+  padding-top: var(--section-gap);
+
+  &__grid {
+    row-gap: 16px;
+  }
+
+  &__title {
+    @include row-title(2, 5, 6);
+
+    margin-bottom: 32px;
+
+    @include mq(md) {
+      margin-bottom: 40px;
+    }
+  }
+
+  &__item {
+    @include columns(span 1, span 3, span 6);
+  }
+
+  &__caption {
+    grid-column: 1 / -1;
+    margin-bottom: 24px;
+    font-weight: 700;
+    font-size: rem(18);
+    line-height: 1.4;
+
+    @include mq(md) {
+      margin-bottom: 40px;
+      font-size: rem(24);
+    }
+  }
+
+  &__more {
+    @include columns(span 2, span 6, span 4);
+  }
+}

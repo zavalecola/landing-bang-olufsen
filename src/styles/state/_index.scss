@@ -1,0 +1,4 @@
+// Глобальні стани (префікси is- / has-).
+// Стани конкретного модуля описуються в самому модулі (.menu.is-open).
+@forward 'visually-hidden';
+@forward 'hidden';

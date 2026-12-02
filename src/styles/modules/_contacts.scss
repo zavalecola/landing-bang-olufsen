@@ -1,0 +1,20 @@
+@use '../abstracts' as *;
+
+// Контакти: телефон, email, адреса
+.contacts {
+  display: grid;
+  row-gap: 24px;
+  font-style: normal;
+
+  &__label {
+    display: block;
+    color: var(--color-label);
+    font-size: rem(14);
+  }
+
+  &__value {
+    display: block;
+    color: var(--color-contact);
+    margin-top: 8px;
+  }
+}

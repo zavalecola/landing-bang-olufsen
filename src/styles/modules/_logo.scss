@@ -1,0 +1,10 @@
+// Логотип: 152x16 (320) / 228x24 (744, 1260), пропорції 9.5 : 1
+.logo {
+  display: block;
+
+  &__image {
+    display: block;
+    width: var(--logo-width);
+    height: auto;
+  }
+}
