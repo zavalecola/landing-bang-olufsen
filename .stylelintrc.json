@@ -1,0 +1,41 @@
+{
+  "extends": ["stylelint-config-standard-scss"],
+  "rules": {
+    "selector-class-pattern": [
+      "^(?:(?:l|is|has)-[a-z0-9]+(?:-[a-z0-9]+)*|[a-z][a-z0-9]*(?:-[a-z0-9]+)*(?:__[a-z0-9]+(?:-[a-z0-9]+)*)?(?:--[a-z0-9]+(?:-[a-z0-9]+)*)?)$",
+      {
+        "resolveNestedSelectors": true,
+        "message": "Клас має бути БЕМ (block__element--modifier), layout (l-*) або стан (is-* / has-*)"
+      }
+    ],
+    "max-nesting-depth": 3,
+    "selector-max-id": 0,
+    "declaration-no-important": true,
+    "media-feature-range-notation": "prefix",
+    "selector-pseudo-class-no-unknown": [
+      true,
+      { "ignorePseudoClasses": ["popover-open", "user-invalid"] }
+    ]
+  },
+  "overrides": [
+    {
+      "files": ["src/styles/base/**/*.scss"],
+      "rules": {
+        "selector-max-class": [0, { "message": "У base/ не може бути класів" }]
+      }
+    },
+    {
+      "files": [
+        "src/styles/layout/**/*.scss",
+        "src/styles/modules/**/*.scss",
+        "src/styles/state/**/*.scss"
+      ],
+      "rules": {
+        "selector-max-type": [
+          0,
+          { "message": "Без селекторів за тегами: використовуйте класи БЕМ" }
+        ]
+      }
+    }
+  ]
+}
